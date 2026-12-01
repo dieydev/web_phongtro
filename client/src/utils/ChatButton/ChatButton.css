@@ -1,0 +1,33 @@
+.chat-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    background: linear-gradient(135deg, #c81937 0%, #e51f40 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    gap: 8px;
+}
+
+.chat-button:hover {
+    box-shadow: 0 4px 12px rgba(229, 31, 64, 0.25);
+    transform: translateY(-1px);
+    opacity: 0.94;
+}
+
+.chat-button:active {
+    transform: translateY(1px);
+}
+
+.chat-button-icon {
+    font-size: 16px;
+}
+
+.chat-button.full-width {
+    width: 100%;
+}

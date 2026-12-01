@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+server/.env
+client/.env
+server/src/uploads/cccd/
+client_secret_*.json
+.DS_Store
+*.log
+

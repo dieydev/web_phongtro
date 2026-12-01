@@ -1,0 +1,36 @@
+.content-card {
+    border-radius: 8px;
+    background: #f9f9f9;
+    border: 1px solid #f0f0f0;
+    text-align: center;
+    padding: 40px 0;
+}
+
+.content-icon {
+    font-size: 48px;
+    color: #1890ff;
+    margin-bottom: 16px;
+}
+
+:global {
+    .react-resizable {
+        position: relative;
+        background-clip: padding-box;
+    }
+    
+    .react-resizable-handle {
+        position: absolute;
+        right: -5px;
+        bottom: 0;
+        z-index: 1;
+        width: 10px;
+        height: 100%;
+        cursor: col-resize;
+        transition: background-color 0.2s ease;
+        
+        &:hover,
+        &:active {
+            background-color: rgba(24, 144, 255, 0.2); // Light blue on hover for better UX
+        }
+    }
+}

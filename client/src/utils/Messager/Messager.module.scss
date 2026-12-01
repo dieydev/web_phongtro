@@ -1,0 +1,219 @@
+.wrapper {
+    width: 300px;
+    max-width: calc(100vw - 24px);
+    height: 390px;
+    max-height: calc(100vh - 100px);
+    box-shadow: 0 6px 24px rgba(153, 27, 46, 0.16);
+    border: 1px solid #f4d8be;
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    flex-shrink: 0;
+    transform-origin: bottom right;
+    animation: chatWindowIn 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes chatWindowIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #991b2e 0%, #e51f40 100%);
+    color: #fff;
+
+    .user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 12px;
+
+        img {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .info {
+            h3 {
+                font-size: 14px;
+                font-weight: 700;
+                margin: 0;
+                color: #fff;
+            }
+
+            #online {
+                font-size: 11.5px;
+                color: #bbf7d0;
+            }
+
+            #offline {
+                font-size: 11.5px;
+                color: rgba(255, 255, 255, 0.78);
+            }
+        }
+    }
+
+    .close {
+        padding: 8px 10px;
+
+        button {
+            background-color: rgba(255, 255, 255, 0.16);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s ease;
+
+            &:hover {
+                background-color: rgba(255, 255, 255, 0.28);
+            }
+        }
+    }
+}
+
+.content {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background-color: #fdf9f5;
+    display: flex;
+    flex-direction: column;
+}
+
+.message {
+    max-width: 80%;
+    margin-bottom: 10px;
+    align-self: flex-start;
+    animation: msgFadeIn 0.2s ease-out;
+
+    p {
+        margin: 0;
+        padding: 9px 13px;
+        background-color: #fff;
+        color: #2c2c2c;
+        border: 1px solid #f0e4d8;
+        border-radius: 16px 16px 16px 4px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        font-size: 13.5px;
+        line-height: 1.45;
+    }
+
+    .read-status {
+        display: block;
+        font-size: 11px;
+        color: #999;
+        text-align: left;
+        margin-top: 2px;
+        margin-left: 5px;
+    }
+
+    &.sender {
+        align-self: flex-end;
+
+        p {
+            background: linear-gradient(135deg, #c81937 0%, #e51f40 100%);
+            color: white;
+            border: none;
+            border-radius: 16px 16px 4px 16px;
+        }
+
+        .read-status {
+            text-align: right;
+            margin-right: 5px;
+        }
+    }
+
+    &.unread {
+        p {
+            background-color: #fff1e0;
+            border-left: 3px solid #f59e0b;
+            font-weight: 500;
+        }
+
+        animation: pulse 2s 1;
+    }
+}
+
+@keyframes msgFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    10% {
+        transform: scale(1.03);
+    }
+    20% {
+        transform: scale(1);
+    }
+}
+
+.input {
+    display: flex;
+    padding: 10px 12px;
+    border-top: 1px solid #f0e4d8;
+    background-color: #fff;
+
+    input {
+        flex: 1;
+        border: 1px solid #e5d5c5;
+        outline: none;
+        background-color: #fdf9f5;
+        padding: 9px 14px;
+        border-radius: 20px;
+        margin-right: 8px;
+        font-size: 13.5px;
+        transition: all 0.2s ease;
+
+        &:focus {
+            background-color: #fff;
+            border-color: #e51f40;
+        }
+    }
+
+    button {
+        background: linear-gradient(135deg, #c81937 0%, #e51f40 100%);
+        border: none;
+        color: white;
+        font-weight: 600;
+        font-size: 13.5px;
+        padding: 0 16px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+
+        &:hover {
+            opacity: 0.92;
+        }
+    }
+}

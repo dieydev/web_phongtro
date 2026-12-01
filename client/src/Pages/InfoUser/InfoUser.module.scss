@@ -1,0 +1,35 @@
+.container {
+    max-width: 1200px;
+    width: 92%;
+    margin: 0px auto;
+    min-height: calc(100vh - 72px);
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    padding-top: 92px;
+    padding-bottom: 40px;
+    gap: 20px;
+}
+
+@media (max-width: 992px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.slider-bar {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+}
+
+.content {
+    width: 100%;
+    height: 100%;
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 0 10px 0 rgba(0, 0, 0, 0.1);
+}

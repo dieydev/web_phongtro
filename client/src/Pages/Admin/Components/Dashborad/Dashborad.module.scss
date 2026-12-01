@@ -1,0 +1,215 @@
+.wrapper {
+    padding: 0;
+
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(153, 27, 46, 0.06);
+        border: 1px solid #f4e6d8;
+        transition: all 0.25s ease;
+
+        &:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(229, 31, 64, 0.12);
+        }
+
+        .stat-icon {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+
+            &.users {
+                background: linear-gradient(135deg, #e51f40 0%, #fb7185 100%);
+            }
+
+            &.posts {
+                background: linear-gradient(135deg, #f97316 0%, #fb923c 100%);
+            }
+
+            &.transactions {
+                background: linear-gradient(135deg, #0ea5e9 0%, #38bdf8 100%);
+            }
+
+            &.revenue {
+                background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            }
+        }
+
+        :global {
+            .ant-statistic-title {
+                font-size: 14px;
+                font-weight: 600;
+                color: #666;
+                margin-bottom: 8px;
+            }
+
+            .ant-statistic-content {
+                font-size: 26px;
+                font-weight: 700;
+                color: #2c2c2c;
+            }
+
+            .ant-progress {
+                margin-top: 12px;
+            }
+        }
+
+        .growth {
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+
+            &.positive {
+                color: #16a34a;
+            }
+
+            &.negative {
+                color: #e51f40;
+            }
+        }
+    }
+
+    .content-row {
+        margin-top: 20px;
+    }
+
+    .table-card,
+    .users-card,
+    .chart-card {
+        border-radius: 14px;
+        box-shadow: 0 4px 16px rgba(153, 27, 46, 0.06);
+        border: 1px solid #f4e6d8;
+        overflow: hidden;
+
+        :global {
+            .ant-card-head {
+                border-bottom: 1px solid #f2ebe3;
+                padding: 14px 20px;
+                background: #ffffff;
+
+                .ant-card-head-title {
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: #1f2937;
+                }
+            }
+
+            .ant-card-body {
+                padding: 20px;
+            }
+        }
+    }
+
+    .transactions-table {
+        :global {
+            .ant-table-thead>tr>th {
+                background: #fdf5ed;
+                font-weight: 600;
+                color: #5c230c;
+            }
+
+            .ant-table-tbody>tr:hover>td {
+                background: #fffaf5;
+            }
+        }
+
+        .user-cell {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            .user-avatar {
+                background: #e51f40;
+            }
+
+            .user-name {
+                font-weight: 600;
+                color: #2c2c2c;
+            }
+        }
+
+        .amount-cell {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 600;
+            color: #e51f40;
+
+            .amount-icon {
+                color: #e51f40;
+            }
+        }
+
+        .date-cell {
+            color: #666;
+            font-size: 13px;
+        }
+    }
+
+    .top-users {
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f4ebe2;
+
+            &:last-child {
+                border-bottom: none;
+            }
+
+            .user-rank {
+                width: 28px;
+                height: 28px;
+                border-radius: 50%;
+                background: #fdf5ed;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                color: #991b2e;
+                margin-right: 12px;
+                font-size: 13px;
+
+                &.top1 {
+                    background: linear-gradient(135deg, #f59e0b 0%, #e51f40 100%);
+                    color: #fff;
+                }
+            }
+
+            .user-avatar {
+                background: #e51f40;
+                margin-right: 12px;
+            }
+
+            .user-info {
+                flex: 1;
+                min-width: 0;
+
+                .user-name {
+                    font-weight: 600;
+                    color: #2c2c2c;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: nowrap;
+                }
+
+                .user-posts {
+                    font-size: 12px;
+                    color: #888;
+                }
+            }
+        }
+    }
+}
